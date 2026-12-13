@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12263f">
+  <meta name="description" content="تطبيق عيادة دار السلام البيطرية لحجز المواعيد والتواصل ومعرفة الخدمات والموقع.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="دار السلام">
+  <title>عيادة دار السلام البيطرية | احجز موعدك</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="العودة للرئيسية">
+      <img src="assets/logo.jpg" alt="لوجو عيادة دار السلام البيطرية">
+      <span>
+        <strong>دار السلام البيطرية</strong>
+        <small>د. أحمد نصر</small>
+      </span>
+    </a>
+    <button class="install-button" id="installButton" type="button">ثبّت التطبيق</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">منذ ٢٠٠٥ · أكثر من ٢٠ عامًا من الخبرة</span>
+        <h1>رعاية مطمّنة<br><span>لأليفك الغالي</span></h1>
+        <p>احجز طلب موعدك في دقيقة، واتواصل مع عيادة دار السلام البيطرية مباشرة على واتساب.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#booking">احجز موعدك</a>
+          <a class="button ghost" href="https://wa.me/201114366426?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9" target="_blank" rel="noopener">واتساب مباشر</a>
+        </div>
+        <div class="open-status" id="openStatus">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">يوميًا من ١٢ ظهرًا إلى ٩ مساءً · الجمعة راحة</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo"></div>
+        <img src="assets/logo.jpg" alt="">
+        <div class="experience-badge"><strong>+٢٠</strong><span>عامًا من<br>الرعاية والثقة</span></div>
+      </div>
+    </section>
+
+    <section class="quick-grid" aria-label="تواصل سريع">
+      <a class="quick-card" href="tel:+201114366426">
+        <span class="quick-icon">☎</span><span><strong>اتصال</strong><small dir="ltr">0111 436 6426</small></span>
+      </a>
+      <a class="quick-card" href="https://wa.me/201114366426" target="_blank" rel="noopener">
+        <span class="quick-icon whatsapp">☏</span><span><strong>واتساب</strong><small>راسلنا الآن</small></span>
+      </a>
+      <a class="quick-card" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%B9%D9%8A%D8%A7%D8%AF%D9%87+%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%A8%D9%8A%D8%B7%D8%B1%D9%8A%D9%87&amp;query_place_id=ChIJK3OXxotHWBQRI22Q_xzzbso" target="_blank" rel="noopener">
+        <span class="quick-icon">⌖</span><span><strong>الموقع</strong><small>افتح الخريطة</small></span>
+      </a>
+      <a class="quick-card" href="https://g.page/r/CSNtkP8c827KEBM/review" target="_blank" rel="noopener">
+        <span class="quick-icon">★</span><span><strong>تقييمات جوجل</strong><small>شاركنا رأيك</small></span>
+      </a>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="section-heading">
+        <span class="section-kicker">الحجز أونلاين</span>
+        <h2>اطلب موعدك</h2>
+        <p>اختار الخدمة والموعد المناسب، وهنجهز رسالة الحجز على واتساب.</p>
+      </div>
+
+      <div class="booking-layout">
+        <form class="booking-form" id="bookingForm">
+          <div class="form-grid">
+            <label class="field">
+              <span>اسمك *</span>
+              <input id="ownerName" name="ownerName" type="text" autocomplete="name" placeholder="اكتب اسمك" required maxlength="80">
+            </label>
+            <label class="field">
+              <span>رقم التليفون *</span>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required minlength="8" maxlength="20" dir="ltr">
+            </label>
+            <label class="field">
+              <span>نوع الحيوان *</span>
+              <select id="petType" name="petType" required>
+                <option value="">اختر النوع</option>
+                <option>قطة</option>
+                <option>كلب</option>
+                <option>طائر</option>
+                <option>أرنب</option>
+                <option>حيوان أليف آخر</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>اسم الحيوان</span>
+              <input id="petName" name="petName" type="text" placeholder="اختياري" maxlength="50">
+            </label>
+            <label class="field full">
+              <span>الخدمة المطلوبة *</span>
+              <select id="service" name="service" required>
+                <option value="">اختر الخدمة</option>
+                <option>كشف دقيق بأحدث الأجهزة</option>
+                <option>أشعة سونار</option>
+                <option>رسم قلب</option>
+                <option>إيكو</option>
+                <option>تحاليل طبية</option>
+                <option>جرومنج</option>
+                <option>جراحة بالليزر</option>
+                <option>إقامة فندقية</option>
+                <option>كشف جلدية</option>
+                <option>استشارة عامة / خدمة أخرى</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>اليوم المفضل *</span>
+              <input id="date" name="date" type="date" required>
+              <small class="field-hint">الجمعة راحة</small>
+            </label>
+            <label class="field">
+              <span>الوقت المفضل *</span>
+              <select id="time" name="time" required>
+                <option value="">اختر الوقت</option>
+              </select>
+              <small class="field-hint">من ١٢ ظهرًا حتى ٩ مساءً</small>
+            </label>
+            <label class="field full">
+              <span>ملاحظات عن الحالة</span>
+              <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="الأعراض، السن، أو أي تفاصيل مهمة — اختياري"></textarea>
+            </label>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button class="button primary submit-button" type="submit">إرسال طلب الحجز على واتساب</button>
+          <p class="privacy-note">الموعد بيتأكد من العيادة على واتساب. بياناتك بتتحفظ على جهازك فقط.</p>
+        </form>
+
+        <aside class="booking-info">
+          <span class="info-icon">✦</span>
+          <h3>الحجز في ٣ خطوات</h3>
+          <ol>
+            <li><strong>املأ البيانات</strong><span>اختار الخدمة واليوم والساعة.</span></li>
+            <li><strong>ابعت الطلب</strong><span>هيتفتح واتساب برسالة جاهزة.</span></li>
+            <li><strong>استنى التأكيد</strong><span>العيادة هتأكدلك الموعد على واتساب.</span></li>
+          </ol>
+          <div class="hours-box">
+            <strong>مواعيد العيادة</strong>
+            <span>يوميًا: ١٢ ظهرًا – ٩ مساءً</span>
+            <span>الجمعة: راحة</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="appointments">
+      <div class="section-heading row-heading">
+        <div>
+          <span class="section-kicker">على جهازك</span>
+          <h2>طلباتي ومتابعاتي</h2>
+          <p>راجع طلباتك، ضيف الموعد للتقويم، أو ابعت متابعة للعيادة.</p>
+        </div>
+      </div>
+      <div class="appointments-list" id="appointmentsList"></div>
+      <div class="empty-state" id="emptyState">
+        <span>📅</span>
+        <h3>لسه مفيش طلبات</h3>
+        <p>بعد ما تبعت طلب حجز، هيظهر هنا عشان تقدر تضيفه للتقويم أو تتابعه.</p>
+        <a class="text-link" href="#booking">اطلب أول موعد ←</a>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="section-heading centered">
+        <span class="section-kicker">رعاية متكاملة</span>
+        <h2>خدمات العيادة</h2>
+        <p>كل اللي أليفك محتاجه في مكان واحد.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card"><span>🩺</span><h3>كشف دقيق</h3><p>فحص شامل بأحدث الأجهزة الطبية.</p></article>
+        <article class="service-card"><span>〰️</span><h3>أشعة سونار</h3><p>تشخيص واضح ومتابعة دقيقة للحالة.</p></article>
+        <article class="service-card"><span>💓</span><h3>رسم قلب</h3><p>فحص القلب ورسم كهربائيته.</p></article>
+        <article class="service-card"><span>🫀</span><h3>إيكو</h3><p>فحص بالموجات الصوتية للقلب والأعضاء.</p></article>
+        <article class="service-card"><span>🧪</span><h3>تحاليل طبية</h3><p>تحاليل تساعد على سرعة التشخيص.</p></article>
+        <article class="service-card"><span>✂️</span><h3>جرومنج</h3><p>نظافة وعناية بأليفك في مكان واحد.</p></article>
+        <article class="service-card"><span>⚕️</span><h3>جراحة بالليزر</h3><p>تدخّل جراحي دقيق ورعاية بعده.</p></article>
+        <article class="service-card"><span>🏨</span><h3>إقامة فندقية</h3><p>مكان مريح وآمن أثناء إقامته.</p></article>
+        <article class="service-card"><span>🌿</span><h3>كشف جلدية</h3><p>تشخيص مشاكل الجلد ووضع خطة علاج.</p></article>
+      </div>
+    </section>
+
+    <section class="section doctor-card">
+      <div>
+        <span class="section-kicker">خبرة تتوثق فيها</span>
+        <h2>د. أحمد نصر</h2>
+        <p>أكثر من ٢٠ عامًا في خدمة صحة الحيوان الأليف، بنفس الاهتمام والرفق من أول يوم منذ ٢٠٠٥.</p>
+      </div>
+      <div class="doctor-stat"><strong>+٢٠</strong><span>عامًا<br>من الخبرة</span></div>
+    </section>
+
+    <section class="section info-grid" id="contact">
+      <article class="info-card location-card">
+        <span class="section-kicker">الموقع</span>
+        <h2>تعال زورنا</h2>
+        <p class="address">٤٢ شارع الهدى، متفرع من شارع الفيوم، دار السلام، القاهرة.</p>
+        <p class="landmarks">أول الشارع عند كشري أبو حنفي، وآخر الشارع بجوار صيدلية محروس.</p>
+        <a class="button dark" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%B9%D9%8A%D8%A7%D8%AF%D9%87+%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%A8%D9%8A%D8%B7%D8%B1%D9%8A%D9%87&amp;query_place_id=ChIJK3OXxotHWBQRI22Q_xzzbso" target="_blank" rel="noopener">افتح الاتجاهات على الخريطة</a>
+      </article>
+      <article class="info-card hours-card">
+        <span class="section-kicker">مواعيد العمل</span>
+        <h2>مستنيينك</h2>
+        <div class="hours-row"><span>السبت – الخميس</span><strong>١٢ – ٩ مساءً</strong></div>
+        <div class="hours-row closed"><span>الجمعة</span><strong>راحة</strong></div>
+        <a class="contact-line" href="tel:+201114366426"><span>التليفون والواتساب</span><strong dir="ltr">0111 436 6426</strong></a>
+      </article>
+    </section>
+
+    <section class="section social-section">
+      <div>
+        <span class="section-kicker">خليك قريب</span>
+        <h2>تابعنا وشاركنا رأيك</h2>
+      </div>
+      <div class="social-actions">
+        <a class="social-button google" href="https://g.page/r/CSNtkP8c827KEBM/review" target="_blank" rel="noopener"><span>★</span> تقييمات جوجل</a>
+        <a class="social-button facebook" href="https://www.facebook.com/DrahmedNasrClinic" target="_blank" rel="noopener"><span>f</span> فيسبوك</a>
+        <a class="social-button instagram" href="https://instagram.com/drahmed.vet.2007" target="_blank" rel="noopener"><span>◎</span> إنستجرام</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="assets/logo.jpg" alt="">
+    <strong>عيادة دار السلام البيطرية</strong>
+    <span>في خدمة حيوانك الأليف منذ ٢٠٠٥</span>
+    <small dir="ltr">0111 436 6426</small>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="التنقل السريع">
+    <a href="#home"><span>⌂</span>الرئيسية</a>
+    <a href="#booking"><span>＋</span>احجز</a>
+    <a href="#appointments"><span>▣</span>طلباتي</a>
+    <a href="#contact"><span>☎</span>تواصل</a>
+  </nav>
+
+  <dialog id="installDialog">
+    <button class="dialog-close" id="closeDialog" type="button" aria-label="إغلاق">×</button>
+    <span class="dialog-icon">📲</span>
+    <h2>ثبّت التطبيق على موبايلك</h2>
+    <div class="install-steps">
+      <p><strong>على الآيفون:</strong> افتح الصفحة في سفاري، دوس زر المشاركة <b>⬆</b> ثم اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>
+      <p><strong>على أندرويد:</strong> افتح قائمة المتصفح <b>⋮</b> ثم اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>
+    </div>
+    <button class="button primary" id="understoodButton" type="button">فهمت</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>التطبيق محتاج JavaScript عشان الحجز والمتابعات.</noscript>
+</body>
+</html>

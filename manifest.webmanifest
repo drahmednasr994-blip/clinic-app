@@ -1,0 +1,41 @@
+{
+  "name": "عيادة دار السلام البيطرية",
+  "short_name": "دار السلام",
+  "description": "حجز مواعيد وخدمات عيادة دار السلام البيطرية مع د. أحمد نصر.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf8f3",
+  "theme_color": "#12263f",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "احجز موعد",
+      "short_name": "احجز",
+      "url": "./#booking",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "طلباتي ومتابعاتي",
+      "short_name": "طلباتي",
+      "url": "./#appointments",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
